@@ -1,0 +1,52 @@
+[gd_scene load_steps=10 format=3 uid="uid://bbbof0580fl0e"]
+
+[ext_resource type="Script" uid="uid://bvnpbub8lvia8" path="res://scenes/towers/t3.gd" id="1_vj31a"]
+[ext_resource type="PackedScene" uid="uid://d1hih6ewiduh" path="res://scenes/towers/b3.tscn" id="2_0d68h"]
+[ext_resource type="Texture2D" uid="uid://d3qqesm4cfos2" path="res://assets/sprites/towers/Turret Sprites/td_basic_towers_0 copy 2.png" id="2_qkuku"]
+[ext_resource type="Texture2D" uid="uid://b4cfgnleh85xj" path="res://assets/sprites/towers/Turret Sprites/td_basic_towers_0 copy.png" id="3_0d68h"]
+[ext_resource type="Texture2D" uid="uid://g0k00bs6pjw8" path="res://assets/sprites/towers/Turret Sprites/td_basic_towers_0.png" id="4_tvv0b"]
+[ext_resource type="Texture2D" uid="uid://chm6uby3tn1h4" path="res://assets/sprites/towers/towerDefense_tile180.png" id="5_x3lyp"]
+[ext_resource type="PackedScene" uid="uid://bg2g2b2enkjox" path="res://scenes/towers/muzzle_flash.tscn" id="6_0d68h"]
+[ext_resource type="AudioStream" uid="uid://djofmhsmibepe" path="res://assets/sounds/sfx/shoot3.wav" id="8_tvv0b"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bfeey"]
+radius = 28.160255
+
+[node name="Tower3" type="Node2D"]
+script = ExtResource("1_vj31a")
+fire_rate = 0.35
+bullet_scene = ExtResource("2_0d68h")
+tower_range = 190.0
+cost = 360
+upgrade_costs = Array[int]([280, 380])
+sell_refund_rate = 0.5
+turret_skin_l1 = ExtResource("2_qkuku")
+turret_skin_l2 = ExtResource("3_0d68h")
+turret_skin_l3 = ExtResource("4_tvv0b")
+muzzle_flash_scene = ExtResource("6_0d68h")
+
+[node name="Base" type="Sprite2D" parent="."]
+texture = ExtResource("5_x3lyp")
+
+[node name="Turret" type="Sprite2D" parent="."]
+texture = ExtResource("2_qkuku")
+offset = Vector2(15, 0)
+
+[node name="MuzzleCentre" type="Marker2D" parent="Turret"]
+position = Vector2(48, 0)
+
+[node name="MuzzleLeft" type="Marker2D" parent="Turret"]
+position = Vector2(48, -6)
+
+[node name="MuzzleRight" type="Marker2D" parent="Turret"]
+position = Vector2(48, 6)
+
+[node name="ClickArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea"]
+shape = SubResource("CircleShape2D_bfeey")
+
+[node name="ShotSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_tvv0b")
+volume_db = -25.0
+bus = &"SFX"

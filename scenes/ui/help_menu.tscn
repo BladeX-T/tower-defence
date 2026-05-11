@@ -1,0 +1,129 @@
+[gd_scene load_steps=7 format=3 uid="uid://b38nafgqnohit"]
+
+[ext_resource type="LabelSettings" uid="uid://duf3duhaygavk" path="res://assets/fonts/main_menu_buttons.tres" id="1_be4ro"]
+[ext_resource type="Script" uid="uid://dun421bhko62y" path="res://scenes/ui/help_menu.gd" id="1_fl71u"]
+[ext_resource type="Texture2D" uid="uid://bbtkbt8eg6lc2" path="res://assets/sprites/ui/Button-normal.png" id="3_wklkr"]
+[ext_resource type="Texture2D" uid="uid://x4glgi3vj7yg" path="res://assets/sprites/ui/Button-pressed.png" id="4_clrsq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v6p70"]
+bg_color = Color(0.4509804, 0.4509804, 0.4509804, 0.6862745)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_be4ro"]
+font_size = 11
+
+[node name="HelpMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fl71u")
+
+[node name="Panel" type="Panel" parent="."]
+custom_minimum_size = Vector2(960, 540)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -580.0
+offset_top = -274.0
+offset_right = 380.0
+offset_bottom = 266.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_v6p70")
+
+[node name="HelpLabel" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -175.0
+offset_top = 20.0
+offset_right = 175.0
+offset_bottom = 70.0
+grow_horizontal = 2
+text = "HELP"
+label_settings = ExtResource("1_be4ro")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HelpText" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -480.0
+offset_top = -210.0
+offset_right = 480.0
+offset_bottom = 167.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Defend your base by placing towers along the enemy path and upgrading them as the game progresses.
+
+Left click a tower icon on the sidebar to enter placement mode, then left click again in the desired placement location to 
+place a tower. Equally, you can right click to cancel placement.
+
+Each tower costs money to place and more to upgrade - higher level towers deal more damage, and are more effective
+against more powerful enemies.
+
+Enemies follow the path from start to finish - killing them prevents you from losing lives and consequently losing the
+game. If an enemy reaches the end of the path, you lose lives. The amount lost depends on the strengh of the enemy.
+
+You receive money every 10 seconds during a wave, with an additional amount being awarded at the end of each wave.
+The amount you recieve is a base amount plus an extra amount multiplied by the current wave number, meaning you
+recieve more money the more you progress in the game.
+
+Between waves, you can place, upgrade or sell towers before pressing the start wave button (bottom left of the map). Use
+the pause button (top centre) to access music and sound settings, access this help screen, or return to the main menu at
+any time.
+
+The aim of the game is to reach the highest wave possible by defeating enemies and beating waves. GOOD LUCK!!!"
+label_settings = SubResource("LabelSettings_be4ro")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuButton" type="TextureButton" parent="Panel"]
+custom_minimum_size = Vector2(350, 80)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -175.0
+offset_top = -100.0
+offset_right = 175.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+texture_normal = ExtResource("3_wklkr")
+texture_pressed = ExtResource("4_clrsq")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Panel/MenuButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "MAIN MENU"
+label_settings = ExtResource("1_be4ro")
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,54 @@
+[gd_scene load_steps=6 format=3 uid="uid://bg2g2b2enkjox"]
+
+[ext_resource type="Script" uid="uid://byss1l6xucrq3" path="res://scenes/towers/muzzle_flash.gd" id="1_bgo42"]
+[ext_resource type="Texture2D" uid="uid://hrprxvkkh107" path="res://assets/visuals/mf1.png" id="1_q2bku"]
+
+[sub_resource type="Animation" id="Animation_bgo42"]
+resource_name = "muzzle_flash"
+length = 0.08
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.03, 0.08),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_q2bku"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pqjkr"]
+_data = {
+&"RESET": SubResource("Animation_q2bku"),
+&"muzzle_flash": SubResource("Animation_bgo42")
+}
+
+[node name="MuzzleFlash" type="Node2D"]
+script = ExtResource("1_bgo42")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_q2bku")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_pqjkr")
+}

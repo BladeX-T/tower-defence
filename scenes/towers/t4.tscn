@@ -1,0 +1,52 @@
+[gd_scene load_steps=9 format=3 uid="uid://cea7fxn2h440x"]
+
+[ext_resource type="Script" uid="uid://dx5ort7mowbgx" path="res://scenes/towers/t4.gd" id="1_hsooe"]
+[ext_resource type="PackedScene" uid="uid://cb0yld8ljival" path="res://scenes/towers/b4.tscn" id="2_k8d8t"]
+[ext_resource type="Texture2D" uid="uid://cfrrhtjr3i4n5" path="res://assets/sprites/towers/Turret Sprites/ybwvanederfb1.png" id="3_xlk5h"]
+[ext_resource type="Texture2D" uid="uid://chm6uby3tn1h4" path="res://assets/sprites/towers/towerDefense_tile180.png" id="4_5ho3n"]
+[ext_resource type="Texture2D" uid="uid://dewvddx4u0uc8" path="res://assets/sprites/towers/Turret Sprites/4 Turret tower.png" id="4_k8d8t"]
+[ext_resource type="PackedScene" uid="uid://bg2g2b2enkjox" path="res://scenes/towers/muzzle_flash.tscn" id="5_tmscl"]
+[ext_resource type="AudioStream" uid="uid://dtiese0gyvqim" path="res://assets/sounds/sfx/shoot4.wav" id="7_5ho3n"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bfeey"]
+radius = 28.160255
+
+[node name="Tower4" type="Node2D"]
+script = ExtResource("1_hsooe")
+fire_rate = 0.55
+bullet_scene = ExtResource("2_k8d8t")
+cost = 420
+upgrade_costs = Array[int]([350, 480])
+sell_refund_rate = 0.5
+turret_skin_l1 = ExtResource("3_xlk5h")
+turret_skin_l3 = ExtResource("4_k8d8t")
+muzzle_flash_scene = ExtResource("5_tmscl")
+
+[node name="Base" type="Sprite2D" parent="."]
+texture = ExtResource("4_5ho3n")
+
+[node name="Turret" type="Sprite2D" parent="."]
+texture = ExtResource("3_xlk5h")
+offset = Vector2(1, 0)
+
+[node name="Muzzle1" type="Marker2D" parent="Turret"]
+position = Vector2(35, -18)
+
+[node name="Muzzle2" type="Marker2D" parent="Turret"]
+position = Vector2(28, -5)
+
+[node name="Muzzle3" type="Marker2D" parent="Turret"]
+position = Vector2(28, 5)
+
+[node name="Muzzle4" type="Marker2D" parent="Turret"]
+position = Vector2(35, 18)
+
+[node name="ClickArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea"]
+shape = SubResource("CircleShape2D_bfeey")
+
+[node name="ShotSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_5ho3n")
+volume_db = -25.0
+bus = &"SFX"

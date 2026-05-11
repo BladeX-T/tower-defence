@@ -1,0 +1,44 @@
+[gd_scene load_steps=9 format=3 uid="uid://d4h0gc3bwbqrn"]
+
+[ext_resource type="Script" uid="uid://cmwo5c1xjnu0u" path="res://scenes/towers/t5.gd" id="1_jm6k7"]
+[ext_resource type="PackedScene" uid="uid://ew00u1klfgti" path="res://scenes/towers/b5.tscn" id="2_3l13l"]
+[ext_resource type="Texture2D" uid="uid://ciw73vc005xs3" path="res://assets/sprites/towers/Turret Sprites/sjkdbjfhefuheufj.png" id="3_jm6k7"]
+[ext_resource type="Texture2D" uid="uid://81x8pcqniklh" path="res://assets/sprites/towers/Turret Sprites/tanks00.png" id="3_noxiu"]
+[ext_resource type="Texture2D" uid="uid://chm6uby3tn1h4" path="res://assets/sprites/towers/towerDefense_tile180.png" id="4_ruut4"]
+[ext_resource type="PackedScene" uid="uid://bg2g2b2enkjox" path="res://scenes/towers/muzzle_flash.tscn" id="5_xnyq3"]
+[ext_resource type="AudioStream" uid="uid://df5j3icf8as8m" path="res://assets/sounds/sfx/shoot5.wav" id="7_ruut4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bfeey"]
+radius = 28.160255
+
+[node name="Tower5" type="Node2D"]
+script = ExtResource("1_jm6k7")
+fire_rate = 0.05
+bullet_scene = ExtResource("2_3l13l")
+tower_range = 210.0
+cost = 500
+upgrade_costs = Array[int]([420, 560])
+sell_refund_rate = 0.5
+turret_skin_l1 = ExtResource("3_jm6k7")
+turret_skin_l3 = ExtResource("3_noxiu")
+muzzle_flash_scene = ExtResource("5_xnyq3")
+
+[node name="Base" type="Sprite2D" parent="."]
+texture = ExtResource("4_ruut4")
+
+[node name="Turret" type="Sprite2D" parent="."]
+texture = ExtResource("3_jm6k7")
+offset = Vector2(12, 0)
+
+[node name="MuzzleCentre" type="Marker2D" parent="Turret"]
+position = Vector2(45, 0)
+
+[node name="ClickArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea"]
+shape = SubResource("CircleShape2D_bfeey")
+
+[node name="ShotSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_ruut4")
+volume_db = -25.0
+bus = &"SFX"

@@ -1,0 +1,88 @@
+[gd_scene load_steps=10 format=3 uid="uid://dtmcouscvy3am"]
+
+[ext_resource type="Script" uid="uid://bivc46hoqmnxq" path="res://scenes/towers/t8.gd" id="1_avxna"]
+[ext_resource type="PackedScene" uid="uid://bsfr68hoc5fbo" path="res://scenes/towers/b8.tscn" id="2_enotx"]
+[ext_resource type="Texture2D" uid="uid://dlpdoqsd1udqj" path="res://assets/sprites/towers/V2igXS copy 4.png" id="2_xble0"]
+[ext_resource type="Texture2D" uid="uid://bqwe1c5q72vcf" path="res://assets/sprites/towers/V2igXS copy 2.png" id="3_enotx"]
+[ext_resource type="Texture2D" uid="uid://dheokxmwbmaco" path="res://assets/sprites/towers/V2igXS copy 3.png" id="4_0ewlh"]
+[ext_resource type="Texture2D" uid="uid://chm6uby3tn1h4" path="res://assets/sprites/towers/towerDefense_tile180.png" id="4_w4538"]
+[ext_resource type="PackedScene" uid="uid://bg2g2b2enkjox" path="res://scenes/towers/muzzle_flash.tscn" id="6_w4538"]
+[ext_resource type="AudioStream" uid="uid://casckorkgdlq2" path="res://assets/sounds/sfx/shoot8.wav" id="8_0ewlh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bfeey"]
+radius = 28.160255
+
+[node name="Tower8" type="Node2D"]
+script = ExtResource("1_avxna")
+fire_rate = 0.55
+bullet_scene = ExtResource("2_enotx")
+tower_range = 260.0
+cost = 750
+upgrade_costs = Array[int]([620, 860])
+sell_refund_rate = 0.5
+turret_skin_l1 = ExtResource("2_xble0")
+turret_skin_l2 = ExtResource("3_enotx")
+turret_skin_l3 = ExtResource("4_0ewlh")
+muzzle_flash_scene = ExtResource("6_w4538")
+
+[node name="Base" type="Sprite2D" parent="."]
+texture = ExtResource("4_w4538")
+
+[node name="Turret" type="Sprite2D" parent="."]
+texture = ExtResource("2_xble0")
+offset = Vector2(-5, 0)
+
+[node name="Muzzle1" type="Marker2D" parent="Turret"]
+position = Vector2(13, -18)
+
+[node name="Muzzle2" type="Marker2D" parent="Turret"]
+position = Vector2(13, -14)
+
+[node name="Muzzle3" type="Marker2D" parent="Turret"]
+position = Vector2(13, -8)
+
+[node name="Muzzle4" type="Marker2D" parent="Turret"]
+position = Vector2(19, 0)
+
+[node name="Muzzle5" type="Marker2D" parent="Turret"]
+position = Vector2(13, 7)
+
+[node name="Muzzle6" type="Marker2D" parent="Turret"]
+position = Vector2(13, 14)
+
+[node name="Muzzle7" type="Marker2D" parent="Turret"]
+position = Vector2(13, 18)
+
+[node name="Muzzle8" type="Marker2D" parent="Turret"]
+position = Vector2(9, -14)
+
+[node name="Muzzle9" type="Marker2D" parent="Turret"]
+position = Vector2(9, 14)
+
+[node name="Muzzle10" type="Marker2D" parent="Turret"]
+position = Vector2(-1, -24)
+
+[node name="Muzzle11" type="Marker2D" parent="Turret"]
+position = Vector2(1, -20)
+
+[node name="Muzzle12" type="Marker2D" parent="Turret"]
+position = Vector2(3, -15)
+
+[node name="Muzzle13" type="Marker2D" parent="Turret"]
+position = Vector2(3, 15)
+
+[node name="Muzzle14" type="Marker2D" parent="Turret"]
+position = Vector2(1, 20)
+
+[node name="Muzzle15" type="Marker2D" parent="Turret"]
+position = Vector2(-1, 24)
+
+[node name="ClickArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea"]
+shape = SubResource("CircleShape2D_bfeey")
+
+[node name="ShotSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_0ewlh")
+volume_db = -25.0
+bus = &"SFX"

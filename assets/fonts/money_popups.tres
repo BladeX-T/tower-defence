@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://do8uu3eyr4es1"]
+
+[ext_resource type="FontFile" uid="uid://ci250gx4in7ew" path="res://assets/sprites/ui/Font.ttf" id="1_2a8pm"]
+
+[resource]
+font = ExtResource("1_2a8pm")
+font_size = 35

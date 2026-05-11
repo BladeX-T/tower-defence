@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://bmpqph2uoap16"]
+
+[ext_resource type="Script" uid="uid://dq4fnhsf0pu21" path="res://scenes/towers/bullet.gd" id="1_3b1gb"]
+[ext_resource type="Texture2D" uid="uid://ci3x0ey4vs830" path="res://assets/sprites/towers/bulletGreen1_outline.png" id="1_ahtig"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3b1gb"]
+size = Vector2(14, 8)
+
+[node name="Bullet1" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_3b1gb")
+speed = 420.0
+damage = 15
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_ahtig")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_3b1gb")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

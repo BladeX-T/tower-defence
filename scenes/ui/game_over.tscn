@@ -1,0 +1,132 @@
+[gd_scene load_steps=9 format=3 uid="uid://ibohi61qnf3c"]
+
+[ext_resource type="Script" uid="uid://c8hevdojy2fdg" path="res://scenes/ui/game_over.gd" id="1_o6b8n"]
+[ext_resource type="LabelSettings" uid="uid://duf3duhaygavk" path="res://assets/fonts/main_menu_buttons.tres" id="2_4583b"]
+[ext_resource type="FontFile" uid="uid://ci250gx4in7ew" path="res://assets/sprites/ui/Font.ttf" id="3_b6337"]
+[ext_resource type="Texture2D" uid="uid://bbtkbt8eg6lc2" path="res://assets/sprites/ui/Button-normal.png" id="4_r6ix2"]
+[ext_resource type="Texture2D" uid="uid://x4glgi3vj7yg" path="res://assets/sprites/ui/Button-pressed.png" id="5_trpi5"]
+[ext_resource type="AudioStream" uid="uid://cuby26r25i5b" path="res://assets/sounds/sfx/game-over-deep-male-voice-clip-352695.mp3" id="6_4583b"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v6p70"]
+bg_color = Color(0.4509804, 0.4509804, 0.4509804, 0.6862745)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_o6b8n"]
+font = ExtResource("3_b6337")
+font_size = 100
+font_color = Color(0, 0, 0, 1)
+shadow_size = 5
+shadow_color = Color(0, 0, 0, 0.19607843)
+shadow_offset = Vector2(2, 2)
+
+[node name="GameOver" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o6b8n")
+
+[node name="Panel" type="Panel" parent="."]
+custom_minimum_size = Vector2(960, 540)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = -274.0
+offset_right = 384.0
+offset_bottom = 266.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_v6p70")
+
+[node name="GameOverLabel" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -371.0
+offset_right = 371.0
+offset_bottom = 113.0
+grow_horizontal = 2
+text = "GAME OVER!"
+label_settings = SubResource("LabelSettings_o6b8n")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RetryButton" type="TextureButton" parent="Panel"]
+custom_minimum_size = Vector2(350, 80)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -95.0
+offset_right = 175.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("4_r6ix2")
+texture_pressed = ExtResource("5_trpi5")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Panel/RetryButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "START OVER"
+label_settings = ExtResource("2_4583b")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuButton" type="TextureButton" parent="Panel"]
+custom_minimum_size = Vector2(350, 80)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -175.0
+offset_top = -220.0
+offset_right = 175.0
+offset_bottom = -140.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+texture_normal = ExtResource("4_r6ix2")
+texture_pressed = ExtResource("5_trpi5")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Panel/MenuButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "MAIN MENU"
+label_settings = ExtResource("2_4583b")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameOverSFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_4583b")

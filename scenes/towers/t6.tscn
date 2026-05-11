@@ -1,0 +1,50 @@
+[gd_scene load_steps=9 format=3 uid="uid://6jt6nkcfk31x"]
+
+[ext_resource type="Script" uid="uid://cc316f21veqbv" path="res://scenes/towers/t6.gd" id="1_4sfxj"]
+[ext_resource type="Texture2D" uid="uid://d1k1ujnhxwuld" path="res://assets/sprites/towers/Turret Sprites/c2oEau-TopView.png" id="2_etdve"]
+[ext_resource type="PackedScene" uid="uid://s1ytjtrl2pex" path="res://scenes/towers/b6.tscn" id="2_lfouv"]
+[ext_resource type="Texture2D" uid="uid://5y3s7yl24q5q" path="res://assets/sprites/towers/Turret Sprites/GvFx6F-TopView.png" id="3_lfouv"]
+[ext_resource type="Texture2D" uid="uid://chm6uby3tn1h4" path="res://assets/sprites/towers/towerDefense_tile180.png" id="4_m1c8r"]
+[ext_resource type="PackedScene" uid="uid://bg2g2b2enkjox" path="res://scenes/towers/muzzle_flash.tscn" id="5_t717l"]
+[ext_resource type="AudioStream" uid="uid://dhhq1m6uxha8k" path="res://assets/sounds/sfx/shoot6.mp3" id="7_m1c8r"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bfeey"]
+radius = 28.160255
+
+[node name="Tower6" type="Node2D"]
+script = ExtResource("1_4sfxj")
+fire_rate = 0.38
+bullet_scene = ExtResource("2_lfouv")
+tower_range = 230.0
+cost = 580
+upgrade_costs = Array[int]([480, 650])
+sell_refund_rate = 0.5
+turret_skin_l1 = ExtResource("2_etdve")
+turret_skin_l3 = ExtResource("3_lfouv")
+muzzle_flash_scene = ExtResource("5_t717l")
+
+[node name="Base" type="Sprite2D" parent="."]
+texture = ExtResource("4_m1c8r")
+
+[node name="Turret" type="Sprite2D" parent="."]
+texture = ExtResource("2_etdve")
+offset = Vector2(14, 0)
+
+[node name="MuzzleCentre" type="Marker2D" parent="Turret"]
+position = Vector2(48, 0)
+
+[node name="MuzzleLeft" type="Marker2D" parent="Turret"]
+position = Vector2(48, -10)
+
+[node name="MuzzleRight" type="Marker2D" parent="Turret"]
+position = Vector2(48, 10)
+
+[node name="ClickArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea"]
+shape = SubResource("CircleShape2D_bfeey")
+
+[node name="ShotSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_m1c8r")
+volume_db = -25.0
+bus = &"SFX"

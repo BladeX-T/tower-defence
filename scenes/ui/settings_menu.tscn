@@ -1,0 +1,139 @@
+[gd_scene load_steps=7 format=3 uid="uid://d2expjvgdn2gs"]
+
+[ext_resource type="Script" uid="uid://bjyfi8ni4b767" path="res://scenes/ui/settings_menu.gd" id="1_0b1cv"]
+[ext_resource type="LabelSettings" uid="uid://duf3duhaygavk" path="res://assets/fonts/main_menu_buttons.tres" id="2_yu862"]
+[ext_resource type="LabelSettings" uid="uid://bkc5eqiciqhl0" path="res://assets/fonts/tower_panel.tres" id="3_yu862"]
+[ext_resource type="Texture2D" uid="uid://bbtkbt8eg6lc2" path="res://assets/sprites/ui/Button-normal.png" id="3_ywggk"]
+[ext_resource type="Texture2D" uid="uid://x4glgi3vj7yg" path="res://assets/sprites/ui/Button-pressed.png" id="4_ngbvi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ob3hf"]
+bg_color = Color(0.4509804, 0.4509804, 0.4509804, 0.6862745)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[node name="SettingsMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0b1cv")
+
+[node name="Panel" type="Panel" parent="."]
+custom_minimum_size = Vector2(960, 540)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -580.0
+offset_top = -274.0
+offset_right = 380.0
+offset_bottom = 266.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ob3hf")
+
+[node name="Label" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -175.0
+offset_top = 20.0
+offset_right = 175.0
+offset_bottom = 70.0
+grow_horizontal = 2
+text = "SETTINGS"
+label_settings = ExtResource("2_yu862")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MusicRow" type="HBoxContainer" parent="Panel"]
+custom_minimum_size = Vector2(500, 50)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -145.0
+offset_bottom = -95.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MusicLabel" type="Label" parent="Panel/MusicRow"]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+text = "MUSIC:"
+label_settings = ExtResource("3_yu862")
+horizontal_alignment = 1
+
+[node name="MusicSlider" type="HSlider" parent="Panel/MusicRow"]
+custom_minimum_size = Vector2(500, 50)
+layout_mode = 2
+size_flags_horizontal = 8
+value = 50.0
+
+[node name="SFXRow" type="HBoxContainer" parent="Panel"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -11.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SFXLabel" type="Label" parent="Panel/SFXRow"]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+text = "SOUND EFFECTS:"
+label_settings = ExtResource("3_yu862")
+horizontal_alignment = 1
+
+[node name="SFXSlider" type="HSlider" parent="Panel/SFXRow"]
+custom_minimum_size = Vector2(500, 50)
+layout_mode = 2
+value = 50.0
+
+[node name="MenuButton" type="TextureButton" parent="Panel"]
+custom_minimum_size = Vector2(350, 80)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -175.0
+offset_top = -100.0
+offset_right = 175.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+texture_normal = ExtResource("3_ywggk")
+texture_pressed = ExtResource("4_ngbvi")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Panel/MenuButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "MAIN MENU"
+label_settings = ExtResource("2_yu862")
+horizontal_alignment = 1
+vertical_alignment = 1

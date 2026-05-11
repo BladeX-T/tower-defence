@@ -1,0 +1,10 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://bkc5eqiciqhl0"]
+
+[ext_resource type="FontFile" uid="uid://ci250gx4in7ew" path="res://assets/sprites/ui/Font.ttf" id="1_c7e1q"]
+
+[resource]
+font = ExtResource("1_c7e1q")
+font_size = 15
+shadow_size = 5
+shadow_color = Color(0, 0, 0, 0.19607843)
+shadow_offset = Vector2(2, 2)
